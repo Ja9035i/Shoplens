@@ -1,0 +1,30 @@
+# Data: large, and Kaggle rules limit sharing it
+/data/
+*.parquet
+*.duckdb
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Trained models and experiment records
+/models/
+*.pt
+*.faiss
+mlruns/
+mlflow.db
+
+# Python: rebuilt automatically
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Website (from Task 8): rebuilt automatically
+node_modules/
+.next/
+
+# Log files
+*.log

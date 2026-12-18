@@ -1,0 +1,11 @@
+[project]
+name = "shoplens"
+version = "0.1.0"
+description = "Demo online shop with real-time recommendations"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+# Where pytest looks for tests
+testpaths = ["tests"]
+# Lets tests import our code, for example: from ml.evaluate import metrics
+pythonpath = ["."]
