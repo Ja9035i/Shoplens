@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: shoplens
+      POSTGRES_DB: shoplens
+      # Read from .env, so the password is never written in this file
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create a .env file first. See .env.example}
+    ports:
+      # this laptop only, port 5434  ->  port 5432 inside the container
+      - "127.0.0.1:5434:5432"
+    volumes:
+      # The data lives in a volume, so it survives when the container is deleted
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shoplens -d shoplens"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db_data:
