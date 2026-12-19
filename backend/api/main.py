@@ -8,11 +8,20 @@ from collections.abc import Iterator
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.api import db
 
 app = FastAPI(title="ShopLens API")
+
+# The website runs on its own address (port 3000). A browser only lets it read
+# our answers if we name that address here. Everything else stays blocked.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["GET"],
+)
 
 
 class Product(BaseModel):
